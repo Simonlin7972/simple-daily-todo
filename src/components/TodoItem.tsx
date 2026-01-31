@@ -107,7 +107,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
           variant="ghost" 
           size="lg" 
           onClick={handleTimerClick}
-          className="w-full justify-start"
+          className="w-full justify-start p-4"
         >
           {timerInfo?.isRunning ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
           {timerInfo?.isRunning ? t('pauseTimer') : t('startTimer')}
@@ -120,7 +120,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
           startEditing(todo.id, todo.text, e);
           setIsSheetOpen(false);
         }}
-        className="w-full justify-start"
+        className="w-full justify-start p-4"
       >
         <Edit2 className="mr-2 h-4 w-4" />
         {t('edit')}
@@ -132,7 +132,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
           deleteTodo(todo.id);
           setIsSheetOpen(false);
         }}
-        className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
+        className="w-full justify-start p-4 text-red-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
       >
         <Trash2 className="mr-2 h-4 w-4" />
         {t('delete')}
@@ -187,7 +187,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <span 
-                          className={`${todo.completed ? 'line-through text-muted-foreground' : ''} text-sm flex-grow text-left ${todo.type === 'section' ? 'font-bold text-sm pl-2' : ''} cursor-pointer truncate flex items-center`}
+                          className={`${todo.completed ? 'line-through max-w-80 md:max-w-full text-truncate text-muted-foreground' : ''} text-sm flex-grow text-left ${todo.type === 'section' ? 'font-bold text-sm pl-2' : ''} cursor-pointer truncate flex items-center`}
                           onClick={(e) => startEditing(todo.id, todo.text, e)}
                         >
                           
@@ -208,7 +208,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
                     </Tooltip>
                   )}
                 </div>
-                <div className={`flex-shrink-0 w-32 flex justify-end ${editingId === todo.id ? '' : isMobile ? '' : isDragging ? 'invisible' : 'invisible group-hover:visible'} transition-opacity duration-200`}>
+                <div className={`flex-shrink-0 flex justify-end ${editingId === todo.id ? '' : isMobile ? '' : isDragging ? 'invisible' : 'invisible group-hover:visible'} transition-opacity duration-200`}>
                   {isMobile ? (
                     <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                       <SheetTrigger asChild>
@@ -216,7 +216,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
                           <Ellipsis size={16} />
                         </Button>
                       </SheetTrigger>
-                      <SheetContent side="bottom" className="p-2">
+                      <SheetContent side="bottom" className="p-2 rounded-xl">
                         <div className="grid gap-2 pt-8 pb-4">
                           <ActionButtons />
                         </div>
