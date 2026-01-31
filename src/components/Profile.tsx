@@ -7,16 +7,14 @@ import { Moon, Sun, TreePine, ChevronRight, Languages, Palette, Repeat, History,
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useFont } from '../contexts/FontContext';
+import { useFont, Font } from '../contexts/FontContext';
 import { Breadcrumb } from './Breadcrumb';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { useNavigate } from 'react-router-dom';
 
-interface FontType {
-  value: 'inter' | 'roboto' | 'open-sans' | 'lato' | 'poppins' | 'montserrat'; // Ensure all font values are included
-}
+
 
 export const Profile: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -59,7 +57,7 @@ export const Profile: React.FC = () => {
   return (
     <div className={`font-${font} max-w-2xl mx-auto px-4 pt-6 space-y-5`}>
       <Breadcrumb currentPage={t('profile')} />
-      
+
       {/* Settings Card */}
       <Card className="p-4">
         <CardHeader>
@@ -96,7 +94,7 @@ export const Profile: React.FC = () => {
             </div>
 
             <Separator className="my-4" />
-        
+
             {/* 語言設置 */}
             <div className="flex items-center space-x-4">
               <Languages className="h-6 w-6 text-muted-foreground" />
@@ -113,7 +111,7 @@ export const Profile: React.FC = () => {
             </div>
 
             <Separator className="my-4" />
-        
+
             {/* 主題設置 */}
             <div className="flex items-center space-x-4">
               <Palette className="h-6 w-6 text-muted-foreground" />
@@ -146,13 +144,13 @@ export const Profile: React.FC = () => {
                 <Type className="h-6 w-6 text-muted-foreground" />
                 <div className="flex-grow flex justify-between items-center">
                   <h3 className="text-lg font-medium">{t('fontSettings')}</h3>
-                  <Select value={font} onValueChange={(value: string) => setFont(value as FontType)}>
+                  <Select value={font} onValueChange={(value: string) => setFont(value as Font)}>
                     <SelectTrigger className="w-[160px]">
                       <SelectValue placeholder="Select font" />
                     </SelectTrigger>
                     <SelectContent>
                       {fonts.map((font) => (
-                        <SelectItem key={font.value} value={font.value} onClick={() => setFont(font.value as FontType)}>
+                        <SelectItem key={font.value} value={font.value} onClick={() => setFont(font.value as Font)}>
                           {font.label}
                         </SelectItem>
                       ))}

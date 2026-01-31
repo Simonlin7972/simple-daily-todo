@@ -1,6 +1,8 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 
-type Font = 'inter' | 'roboto' | 'open-sans' | 'lato' | 'poppins';
+type Font = 'inter' | 'roboto' | 'open-sans' | 'lato' | 'poppins' | 'montserrat';
+
+export type { Font };
 
 interface FontContextType {
   font: Font;

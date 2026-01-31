@@ -22,16 +22,16 @@ export const FocusPage: React.FC = () => {
   const [time, setTime] = useState(0);
   const [currentTask, setCurrentTask] = useState<string>('');
   const [currentTaskId, setCurrentTaskId] = useState<string>('');
-  const [completedTodos, setCompletedTodos] = useLocalStorage<Todo[]>('completedTodos', []);
-  const [todos, setTodos] = useLocalStorage<Todo[]>('todos', []);
+  const [_completedTodos, setCompletedTodos] = useLocalStorage<Todo[]>('completedTodos', []);
+  const [_todos, setTodos] = useLocalStorage<Todo[]>('todos', []);
   const [showConfetti, setShowConfetti] = useState(false);
 
   useEffect(() => {
-    const handleTimerUpdate = (event: CustomEvent<{ 
-      taskText: string; 
+    const handleTimerUpdate = (event: CustomEvent<{
+      taskText: string;
       taskId: string;
-      time: number; 
-      isRunning: boolean 
+      time: number;
+      isRunning: boolean
     }>) => {
       if (event.detail.taskText) {
         setCurrentTask(event.detail.taskText);
@@ -60,11 +60,11 @@ export const FocusPage: React.FC = () => {
 
   const toggleTimer = () => {
     setIsRunning(!isRunning);
-    window.dispatchEvent(new CustomEvent('toggleTimer', { 
-      detail: { 
+    window.dispatchEvent(new CustomEvent('toggleTimer', {
+      detail: {
         taskText: currentTask,
-        taskId: currentTaskId 
-      } 
+        taskId: currentTaskId
+      }
     }));
   };
 
@@ -91,10 +91,10 @@ export const FocusPage: React.FC = () => {
         timestamp: Date.now(),
         type: 'todo',
       };
-      
+
       setCompletedTodos(prev => [newCompletedTodo, ...prev]);
-      setTodos(prev => prev.map(todo => 
-        todo.id === currentTaskId 
+      setTodos(prev => prev.map(todo =>
+        todo.id === currentTaskId
           ? { ...todo, completed: true }
           : todo
       ));
@@ -148,7 +148,7 @@ export const FocusPage: React.FC = () => {
           </div>
           <div className="w-96 h-96 rounded-full border-2 bg-muted border-primary flex flex-col items-center justify-center mb-12">
             <span className="text-7xl font-mono mb-3 mt-4">{formatTime(time)}</span>
-            
+
             <div className="flex space-x-4">
               <Button
                 variant="outline"
@@ -171,16 +171,16 @@ export const FocusPage: React.FC = () => {
           </div>
 
           <div className="flex space-x-4">
-            <Button 
-              variant="outline" 
-              size="lg" 
+            <Button
+              variant="outline"
+              size="lg"
               onClick={() => navigate('/')}
               className="w-40"
             >
               <Home className="mr-2 h-4" />
               {t('home')}
             </Button>
-            <Button 
+            <Button
               size="lg"
               onClick={handleCompleteTask}
               className="w-40"

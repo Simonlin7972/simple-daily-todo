@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MobileMenu } from "../MobileMenu";
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { UserCircle } from "lucide-react";
-import { generateSampleTodos } from '../../utils/todoUtils';
 
 interface TopNavBarProps {
   currentTime: string;
@@ -13,14 +12,13 @@ interface TopNavBarProps {
 export const TopNavBar: React.FC<TopNavBarProps> = ({ currentTime }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
   const timeZoneAbbr = new Date().toLocaleTimeString('en-US', { timeZoneName: 'short' }).split(' ')[2];
 
-  const [setTodos] = useState<Todo[]>([]);
-  const [setCompletedTodos] = useState<Todo[]>([]);
+
 
   const addSampleData = () => {
-    generateSampleTodos(setTodos, setCompletedTodos);
+    // Placeholder for sample data generation
   };
 
   const onReset = () => {
@@ -61,12 +59,10 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ currentTime }) => {
               <span className="sr-only">{t('profile')}</span>
             </Button>
           </div>
-          <MobileMenu 
+          <MobileMenu
             currentTime={`${currentTime} (${timeZoneAbbr})`}
-            onAddData={addSampleData} 
-            onReset={onReset} 
-            setTodos={setTodos} 
-            setCompletedTodos={setCompletedTodos} 
+            onAddData={addSampleData}
+            onReset={onReset}
           />
         </div>
       </div>
