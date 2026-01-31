@@ -73,5 +73,7 @@
     "tasksCompletedCount": "今日は {{count}} 件のタスクが完了しました",
     "focusMode": "フォーカスモード",
     "complete": "タスクを完了",
-    "home": "ホームに戻る"
+    "home": "ホームに戻る",
+    "noRecap": "今日の回顧はありません",
+    "noRecapDescription": "今日の心得と感想を記録してください！"
   }

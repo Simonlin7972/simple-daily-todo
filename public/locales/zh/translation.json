@@ -73,5 +73,7 @@
   "tasksCompletedCount": "今天已完成 {{count}} 件任務",
   "focusMode": "專注模式",
   "complete": "完成任務",
-  "home": "回首頁"
+  "home": "回首頁",
+  "noRecap": "今日的回顧",
+  "noRecapDescription": "開始記錄你的每日心得和感受吧！"
 }

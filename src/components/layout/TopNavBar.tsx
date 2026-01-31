@@ -13,6 +13,8 @@ interface TopNavBarProps {
 export const TopNavBar: React.FC<TopNavBarProps> = ({ currentTime }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const timeZoneAbbr = new Date().toLocaleTimeString('en-US', { timeZoneName: 'short' }).split(' ')[2];
 
   const [setTodos] = useState<Todo[]>([]);
   const [setCompletedTodos] = useState<Todo[]>([]);
@@ -42,7 +44,12 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ currentTime }) => {
 
         {/* Right side elements */}
         <div className="flex-1 flex items-center justify-end space-x-4">
-          <span className="text-sm hidden md:inline">{currentTime}</span>
+          <span className="text-sm hidden md:inline">
+            {currentTime}
+            <span className="ml-1 text-muted-foreground text-xs">
+              ({timeZoneAbbr})
+            </span>
+          </span>
           <div className="hidden md:flex items-center space-x-2">
             <Button
               variant="outline"
@@ -55,7 +62,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ currentTime }) => {
             </Button>
           </div>
           <MobileMenu 
-            currentTime={currentTime} 
+            currentTime={`${currentTime} (${timeZoneAbbr})`}
             onAddData={addSampleData} 
             onReset={onReset} 
             setTodos={setTodos} 

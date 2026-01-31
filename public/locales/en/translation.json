@@ -69,5 +69,7 @@
   "newTask": "Enter your task",
   "tasksCompletedCount": "Completed {{count}} tasks today",
   "focusMode": "Focus Mode",
-  "complete": "Complete"
+  "complete": "Complete",
+  "noRecap": "No recap",
+  "noRecapDescription": "Start recording your daily thoughts and feelings!"
 }

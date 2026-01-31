@@ -5,6 +5,7 @@ import { SharedTabs } from './SharedTabs';
 import { useFont } from '../contexts/FontContext';
 import { BookOpenText } from 'lucide-react';
 import { cn } from "@/lib/utils";
+import { useTranslation } from 'react-i18next';
 
 interface RecapData {
   text: string;
@@ -13,6 +14,7 @@ interface RecapData {
 }
 
 function EmptyState() {
+  const { t } = useTranslation();
   return (
     <div className={cn(
       "flex flex-col items-center justify-center min-h-[400px] rounded-lg",
@@ -23,10 +25,10 @@ function EmptyState() {
         <BookOpenText className="h-10 w-10 text-muted-foreground" />
       </div>
       <h3 className="mt-4 text-lg font-semibold text-foreground">
-        目前沒有每日回顧
+        {t('noRecap')}
       </h3>
       <p className="mt-2 text-sm text-muted-foreground">
-        開始記錄你的每日心得和感受吧！
+        {t('noRecapDescription')}
       </p>
     </div>
   );
